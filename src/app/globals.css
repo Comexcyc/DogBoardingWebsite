@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --color-surface: #f6f8f7;
+  --color-surface-muted: #e9eeec;
+  --color-ink: #14221f;
+  --color-ink-muted: #4a5c57;
+  --color-accent: #1f6f5c;
+  --color-accent-hover: #185446;
+  --color-accent-soft: #d4ebe4;
+  --color-border: #d7e0dc;
+  --color-warm: #faf8f5;
+}
+
+@theme inline {
+  --color-background: var(--color-surface);
+  --color-foreground: var(--color-ink);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-fraunces);
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+/* Soft hero wash */
+@keyframes cute-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(6deg);
+  }
+}
+
+.cute-float {
+  animation: cute-float 6s ease-in-out infinite;
+}
+
+.cute-float-delayed {
+  animation: cute-float 6.8s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cute-float,
+  .cute-float-delayed {
+    animation: none;
+  }
+}
+
+.hero-wash {
+  background:
+    radial-gradient(
+      120% 80% at 85% 0%,
+      color-mix(in srgb, var(--color-accent-soft) 55%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      70% 50% at 10% 20%,
+      color-mix(in srgb, var(--color-warm) 90%, white) 0%,
+      transparent 50%
+    ),
+    var(--color-surface);
+}
